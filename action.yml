@@ -5,6 +5,10 @@ branding:
   icon: filter
   color: green
 inputs:
+  baseline:
+    description: With scope all, hide findings recorded in this repository-relative file. Empty uses baseline from .slopcheckrc.json.
+    required: false
+    default: ''
   max-score:
     description: Fail the job when the slop score is above this number (0 to 100). An empty input uses maxScore from .slopcheckrc.json if set.
     required: false
@@ -25,6 +29,14 @@ inputs:
     description: Folder inside the workspace that holds the repository to check, for a repository checked out with actions/checkout path. It does not narrow the check to part of a repository; the whole repository that holds the folder is checked. Empty uses the workspace itself. A path outside the workspace fails the job.
     required: false
     default: ''
+  config:
+    description: Path inside the repository to a config file to read instead of .slopcheckrc.json. Relative paths are read from working-directory. Empty uses .slopcheckrc.json.
+    required: false
+    default: ''
+  sarif-file:
+    description: SARIF report path relative to the workspace. Empty writes no report. The parent directory must exist inside the workspace.
+    required: false
+    default: ''
   comment:
     description: Post one PR comment with the score and keep it updated. Set to false to only write the job summary. Use on-findings to create a comment only for findings and keep existing reports up to date. Any other value fails the job.
     required: false
@@ -33,6 +45,10 @@ inputs:
     description: Print inline annotations for findings on the PR diff. Set to false to disable. Any value other than true or false fails the job.
     required: false
     default: 'true'
+  pull-request-text:
+    description: Check the pull request title and description with the commit message rules. Lines inside code fences and HTML comments are skipped. Any value other than true or false fails the job.
+    required: false
+    default: 'false'
   github-token:
     description: Token used to post the PR comment.
     required: false
@@ -42,8 +58,24 @@ outputs:
     description: The slop score, from 0 to 100.
   findings:
     description: The number of findings.
+  sarif-file:
+    description: Absolute path of the SARIF report, when requested.
   label:
     description: The label for the score, for example Mostly human.
+  high:
+    description: The number of high findings, without rules set to warn.
+  medium:
+    description: The number of medium findings, without rules set to warn.
+  low:
+    description: The number of low findings, without rules set to warn.
+  passed:
+    description: true or false, whether the run passed the max-score and fail-on gates.
+  suppressed:
+    description: The number of findings an slop-check-ignore marker hid.
+  suppressed-files:
+    description: The number of files a slop-check-ignore-file marker skipped whole.
+  baselined:
+    description: The number of findings the baseline hid, empty when no baseline was read.
 runs:
   using: node24
   main: src/action-main.js
