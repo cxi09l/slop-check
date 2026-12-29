@@ -10,6 +10,12 @@ Changelog](https://keepachangelog.com/en/1.1.0/) format.
 - The Action writes `suppressed`, `suppressed-files` and `baselined` outputs, so a workflow can tell when a pull
   request silenced findings
   ([#757](https://github.com/tisankanj/slop-check/pull/757), [@cxi09l](https://github.com/cxi09l)).
+- New rule `sandbox-path`, on by default with a medium weight, for links and quoted paths into a chat sandbox, such as
+  `sandbox:/mnt/data/report.csv`, so a score can go up <!-- slop-check-ignore sandbox-path -->
+  ([#747](https://github.com/tisankanj/slop-check/pull/747), [@delinquentq](https://github.com/delinquentq)).
+- The Action writes `suppressed`, `suppressed-files` and `baselined` outputs, so a workflow can tell when a pull
+  request silenced findings
+  ([#757](https://github.com/tisankanj/slop-check/pull/757), [@cxi09l](https://github.com/cxi09l)).
 - `debug-leftover` flags debugger calls in C#, Go, Dart and PowerShell, such as `Debugger.Break();` and
   `Wait-Debugger`, so a score can go up
   ([#706](https://github.com/tisankanj/slop-check/pull/706), [@binaryguru101](https://github.com/binaryguru101)).
@@ -22,9 +28,13 @@ Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
 ### Fixed
 
+- Notebook cells that start with `%%javascript`, `%%bash`, `%%sql`, `%%ruby` or `%%perl` are read in that language, and
+  a `%%writefile` cell in the language of its file. Cells with another magic that is not Python are skipped
+  ([#726](https://github.com/tisankanj/slop-check/pull/726), [@ayushkli86](https://github.com/ayushkli86)).
 - The README workflow for GitHub code scanning uses `fetch-depth: 0`, so a pull request gets the notice about a
   changed config and no warning about missing history
-  ([#707](https://github.com/tisankanj/slop-check/pull/707), [@binaryguru101](https://github.com/binaryguru101)).
+  ([#707](https://github.com/tisankanj/slop-check/pull/707), [@binaryguru101](https://github.com/binaryguru101),
+  [#721](https://github.com/tisankanj/slop-check/pull/721), [@kathking](https://github.com/kathking)).
 - `placeholder-code` no longer flags a sentence that starts with `...`, such as
   `// ... other props are passed through`
   ([#704](https://github.com/tisankanj/slop-check/pull/704), [@omerdeb](https://github.com/omerdeb)).
